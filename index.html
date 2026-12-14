@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b043e0">
+<title>Aurora Wants to Play</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2b1650; --plum:#7a2fd0; --grape:#4b1d96; --pink:#ff4fa3; --hot:#ff2e88; --peach:#ffb199;
+  --sun:#ffd23f; --mint:#3fd6b0; --sky:#47b6ff; --paper:#fff8ef; --paper2:#ffeef6;
+  --display:'Fredoka','Baloo 2',system-ui,sans-serif; --body:'Nunito','Nunito Sans',system-ui,sans-serif; --hand:'Caveat','Fredoka',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:radial-gradient(1200px 800px at 20% 0%,#ffd9ec 0,transparent 60%),radial-gradient(900px 700px at 100% 100%,#d9c8ff 0,transparent 55%),#f6ecff;}
+body{font-family:var(--body);color:var(--ink);display:flex;justify-content:center;padding:36px 40px;-webkit-font-smoothing:antialiased}
+/* ---------- phone frame ---------- */
+.phone{width:454px;padding:12px;border-radius:64px;background:linear-gradient(145deg,#3a2a5e,#14092b 55%,#2d1b52);
+  box-shadow:0 0 0 2px #6b55a3 inset,0 40px 80px -20px rgba(75,29,150,.55),0 12px 24px rgba(75,29,150,.25);position:relative}
+.phone:before{content:"";position:absolute;right:-3px;top:150px;width:4px;height:70px;border-radius:3px;background:#2b1c4d}
+.phone:after{content:"";position:absolute;left:-3px;top:130px;width:4px;height:44px;border-radius:3px;background:#2b1c4d;box-shadow:0 66px 0 #2b1c4d}
+.screen{width:430px;height:932px;border-radius:52px;overflow:hidden;position:relative;background:var(--paper)}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:118px;height:34px;border-radius:20px;background:#0b0618;z-index:20}
+.status{position:absolute;top:0;left:0;right:0;height:54px;z-index:15;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0 36px;font:700 15px var(--body);color:#fff}
+.status i{display:inline-block;font-style:normal;letter-spacing:2px}
+.scroller{height:100%;overflow-y:auto;scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+body.full .screen{height:auto;overflow:visible}
+body.full .scroller{height:auto;overflow:visible}
+body.full .screen{border-radius:52px;overflow:hidden}
+.homebar{position:absolute;left:0;right:0;bottom:0;height:0;z-index:30}
+.homebar:after{content:"";position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:rgba(43,22,80,.85)}
+body.full .homebar{display:none}
+/* ---------- header ---------- */
+.hero{position:relative;padding:60px 20px 40px;color:#fff;text-align:center;overflow:hidden;
+  background:radial-gradient(140px 140px at 12% 18%,rgba(255,210,63,.55),transparent 70%),
+  radial-gradient(220px 200px at 92% 70%,rgba(71,182,255,.45),transparent 70%),
+  linear-gradient(160deg,#ff4fa3 0%,#b043e0 55%,#6a2bd6 100%)}
+.hero .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1.6px,transparent 2px);background-size:18px 18px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.rainbow{position:absolute;left:50%;top:92px;transform:translateX(-50%);width:262px;height:131px;opacity:.95}
+.kicker{position:relative;display:inline-block;font:700 12px var(--display);letter-spacing:.22em;text-transform:uppercase;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.55);padding:6px 14px;border-radius:99px;backdrop-filter:blur(2px)}
+.title{position:relative;margin-top:78px;font-family:var(--display);font-weight:700;line-height:.86;letter-spacing:-.01em}
+.title .a{display:block;font-size:66px;color:#fff;text-shadow:0 4px 0 #8e2bc9,0 8px 0 rgba(75,29,150,.55),0 14px 24px rgba(40,10,90,.35);transform:rotate(-3deg)}
+.title .b{display:block;font-size:35px;margin-top:4px;color:var(--sun);text-shadow:0 3px 0 #c2340f,0 6px 0 rgba(75,29,150,.45);transform:rotate(1.5deg)}
+.title .b em{font-style:normal;color:#fff;font-size:35px;margin-left:6px;position:relative}
+.title .b em:after{content:"";position:absolute;left:-2px;right:-2px;bottom:-4px;height:10px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='10' viewBox='0 0 80 10'><path d='M2 6 Q10 0 20 5 T40 5 T60 5 T78 4' fill='none' stroke='%2347b6ff' stroke-width='4' stroke-linecap='round'/></svg>") center/100% 100% no-repeat}
+.sub{position:relative;margin-top:14px;font:700 22px var(--hand);color:#fff3fb;transform:rotate(-1deg)}
+.hero .doodle{position:absolute}
+.wave{width:100%;position:absolute;left:0;right:0;bottom:-1px;height:30px;display:block}
+/* ---------- paper ---------- */
+.paper{position:relative;padding:0 18px 36px;
+  background:
+   repeating-linear-gradient(180deg,transparent 0 33px,rgba(255,79,163,.07) 33px 34px),
+   var(--paper)}
+.paper:before{content:"";position:absolute;left:40px;top:0;bottom:0;width:2px;background:rgba(255,79,163,.18)}
+/* intro / sticker label */
+.sec{position:relative;margin-top:16px}
+.tag{display:inline-flex;align-items:center;gap:8px;font:700 13px var(--display);letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:7px 14px 7px 10px;border-radius:99px;background:var(--plum);box-shadow:0 3px 0 var(--grape);transform:rotate(-2deg);margin-bottom:8px}
+.tag svg{width:22px;height:22px;flex:none}
+.sec.verse .tag{background:var(--pink);box-shadow:0 3px 0 #c21a74}
+.sec.pre .tag{background:var(--sky);box-shadow:0 3px 0 #1c7fc7}
+.sec.bridge .tag{background:var(--mint);box-shadow:0 3px 0 #139a7b;color:#07382c}
+.sec.intro .tag,.sec.outro .tag{background:var(--sun);box-shadow:0 3px 0 #d39a00;color:#4b2a00}
+.lines{padding-left:26px;position:relative}
+.ln{text-wrap:pretty;position:relative;font:700 16.5px/1.34 var(--body);margin:0 0 5px;color:var(--ink)}
+.ln b{font-weight:800;color:var(--hot);background:linear-gradient(transparent 62%,rgba(255,210,63,.55) 62%);padding:0 1px}
+.ln i{font-style:normal;font-family:var(--hand);font-size:23px;color:var(--plum);font-weight:700}
+.sec.pre .ln{font-weight:600;font-size:16.5px;color:#3b2a75}
+.sec.pre .lines{border-left:0}
+.sec.pre .lines:before{content:"";position:absolute;left:14px;top:4px;bottom:12px;width:4px;border-radius:3px;background:repeating-linear-gradient(180deg,var(--sky) 0 8px,transparent 8px 13px)}
+.sec.intro .ln,.sec.outro .ln{font:700 24px/1.2 var(--hand);color:var(--plum);}
+.sec.outro{text-align:left}
+.sec.intro{display:flex;align-items:center;gap:10px;margin-top:10px}.sec.intro .tag{margin:0;flex:none}.sec.intro .lines{padding-left:0}.sec.intro .ln{margin:0;font-size:21px}
+.bridge-card{background:linear-gradient(180deg,#e9fff8,#fff);border:2.5px dashed var(--mint);border-radius:26px;padding:14px 16px 6px;margin-left:-4px;transform:rotate(-.6deg)}
+.bridge-card .lines{padding-left:6px}
+.sec.bridge .tag{margin-top:-30px;margin-left:6px}
+/* ---------- chorus chant ---------- */
+.chorus{margin:30px -8px 6px;position:relative;border-radius:34px;padding:22px 16px 20px;color:#fff;
+  background:radial-gradient(120px 90px at 100% 0,rgba(255,210,63,.5),transparent 70%),linear-gradient(155deg,#8a35e8,#5b24c9 60%,#431a9d);
+  box-shadow:0 0 0 5px #fff,0 0 0 8px var(--pink),0 18px 30px -8px rgba(122,47,208,.55);transform:rotate(-.7deg)}
+.chorus .ctag{position:absolute;top:-19px;left:22px;font:700 14px var(--display);letter-spacing:.14em;text-transform:uppercase;background:var(--sun);color:#4b2a00;padding:7px 16px;border-radius:99px;box-shadow:0 3px 0 #d39a00;transform:rotate(-3deg)}
+.chorus .sing{position:absolute;top:-17px;right:20px;font:700 22px var(--hand);color:var(--hot);background:#fff;padding:1px 12px;border-radius:99px;transform:rotate(4deg);box-shadow:0 2px 0 var(--pink)}
+.call{display:flex;align-items:center;gap:10px;margin:12px 0}
+.call .says{flex:1;font:600 20px/1.15 var(--display);letter-spacing:.01em}
+.call .says b{color:var(--sun);font-weight:700}
+.bubble{flex:none;font:700 30px/1 var(--display);padding:12px 20px 13px;border-radius:30px;position:relative;box-shadow:0 5px 0 rgba(0,0,0,.22)}
+.bubble:after{content:"";position:absolute;bottom:-9px;width:18px;height:18px;transform:rotate(45deg);background:inherit;border-radius:3px}
+.hey{background:var(--sun);color:#7a1b00;transform:rotate(-5deg)}
+.hey:after{left:14px}
+.oh{background:var(--pink);color:#fff;transform:rotate(5deg)}
+.oh:after{right:14px}
+.call.r{flex-direction:row-reverse}
+.call.r .says{text-align:right}
+.call.long{display:block;text-align:center;margin:16px 0 8px}
+.call.long .says{font-size:21px;line-height:1.3}
+.call.long .says .clap{display:inline-block;background:#fff;color:var(--plum);border-radius:99px;padding:1px 12px;font-weight:700;margin:2px 3px;box-shadow:0 3px 0 rgba(0,0,0,.2);transform:rotate(-2deg)}
+.chorus hr{border:0;height:3px;margin:14px 8px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 8px,transparent 8px 16px)}
+.eq{display:flex;gap:5px;align-items:flex-end;justify-content:center;height:22px;margin-top:10px}
+.eq span{width:6px;border-radius:3px;background:var(--sun)}
+.ctag-note{position:absolute;right:14px;bottom:-26px;font:700 20px var(--hand);color:var(--plum);transform:rotate(-3deg)}
+/* footer */
+.foot{margin-top:34px;text-align:center;padding:26px 20px 18px;border-radius:30px;background:linear-gradient(160deg,#ffe1f0,#e9dcff);position:relative;overflow:hidden}
+.foot .big{font:700 30px/1 var(--display);color:var(--grape)}
+.foot .big span{color:var(--hot)}
+.foot p{font:700 22px var(--hand);color:var(--plum);margin-top:8px}
+.foot .hearts{font-size:22px;margin-top:8px;letter-spacing:6px}
+.credit{margin-top:14px;text-align:center;font:700 11px var(--display);letter-spacing:.2em;text-transform:uppercase;color:#a58ad3}
+.spark{position:absolute;pointer-events:none}
+
+/* ===== live-site mode: real full-screen page, no phone frame ===== */
+html,body{min-height:100%}
+body{display:block;padding:0}
+.phone{width:100%;max-width:520px;margin:0 auto;padding:0;border-radius:0;background:none;box-shadow:none}
+.phone:before,.phone:after,.island,.status,.homebar{display:none!important}
+.screen{width:100%;height:auto;border-radius:0;overflow:visible;box-shadow:0 0 60px rgba(75,29,150,.25)}
+.scroller{height:auto;overflow:visible}
+.hero{padding-top:34px;padding-bottom:44px}
+.rainbow{top:70px}.hero .doodle{margin-top:-22px}
+.listen{position:relative;display:flex;flex-direction:column;gap:10px;margin:26px auto 0;max-width:330px}
+.listen a{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:700 19px var(--display);color:var(--grape);background:#fff;border-radius:99px;padding:14px 20px;box-shadow:0 5px 0 rgba(75,29,150,.5),0 12px 20px -6px rgba(40,10,90,.4);-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.listen a:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(75,29,150,.5)}
+.listen a.v2{background:var(--sun);color:#5a2200;box-shadow:0 5px 0 #c27c00,0 12px 20px -6px rgba(40,10,90,.4)}
+.listen svg{width:22px;height:22px;flex:none}
+.sub{margin-bottom:0}
+@media(min-width:600px){body{padding:28px 0}.screen{border-radius:40px;overflow:hidden}}
+@media(min-width:600px){.ln{font-size:18px}.sec.pre .ln{font-size:18px}}
+@media(max-width:380px){.title .a{font-size:58px}.ln{font-size:15.5px}}
+.paper{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="star" viewBox="0 0 40 40"><path d="M20 2 L24.5 15 L38 20 L24.5 25 L20 38 L15.5 25 L2 20 L15.5 15 Z" fill="currentColor"/></symbol>
+  <symbol id="heart" viewBox="0 0 40 40"><path d="M20 35 C6 25 3 17 7 11 C11 5 18 7 20 12 C22 7 29 5 33 11 C37 17 34 25 20 35Z" fill="currentColor"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M3 21l1.5-5L16 4.5a2 2 0 0 1 2.8 0l.7.7a2 2 0 0 1 0 2.8L8 19.5z" fill="#fff"/><path d="M4.5 16l3.5 3.5" stroke="#7a2fd0" stroke-width="1.6"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="17.5" cy="16" r="3" fill="currentColor"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><g fill="#fff"><ellipse cx="12" cy="16" rx="5.5" ry="4.5"/><ellipse cx="5" cy="10.5" rx="2.2" ry="2.8"/><ellipse cx="9.5" cy="6" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="6" rx="2.2" ry="2.8"/><ellipse cx="19" cy="10.5" rx="2.2" ry="2.8"/></g></symbol>
+  <symbol id="i-elf" viewBox="0 0 24 24"><path d="M3 20 C6 12 10 6 20 3 C18 8 18 14 21 20Z" fill="#fff"/><circle cx="20.5" cy="3.5" r="2.4" fill="#ffd23f"/><path d="M3 20h18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-dress" viewBox="0 0 24 24"><path d="M9 2l3 3 3-3 1.5 6-3 2 5.5 12h-14L10.5 10l-3-2z" fill="#fff"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><use href="#heart" width="24" height="24" fill="#fff"/></symbol>
+  <symbol id="i-friends" viewBox="0 0 24 24"><g fill="#fff"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><circle cx="12" cy="11" r="3.4"/><path d="M1.5 20c0-4 2.5-6 5.5-6s5.5 2 5.5 6zM11.5 20c0-4 2.500-6 5.500-6s5.5 2 5.5 6z"/></g></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6.500 6.500 0 0 0 10 10z" fill="#4b2a00"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z" fill="#4b2a00"/></symbol>
+</defs></svg>
+
+<div class="phone"><div class="screen">
+  <div class="island"></div>
+  <div class="status"><span>6:10</span><span><i>▂▄▆</i> ●●●</span></div>
+  <div class="scroller" id="scroller">
+
+    <header class="hero">
+      <div class="dots"></div>
+      <svg class="rainbow" viewBox="0 0 330 165"><g fill="none" stroke-linecap="round" stroke-width="13">
+        <path d="M14 160 A151 151 0 0 1 316 160" stroke="#ff5b5b"/><path d="M30 160 A135 135 0 0 1 300 160" stroke="#ff9f3a" transform="translate(0 0)"/>
+        <path d="M44 160 A121 121 0 0 1 286 160" stroke="#ffd23f"/><path d="M58 160 A107 107 0 0 1 272 160" stroke="#4fe0a0"/>
+        <path d="M72 160 A93 93 0 0 1 258 160" stroke="#47b6ff"/><path d="M86 160 A79 79 0 0 1 244 160" stroke="#b58bff"/></g></svg>
+      <!-- doodles -->
+      <svg class="doodle" style="left:14px;top:150px;width:62px;transform:rotate(-10deg)" viewBox="0 0 80 80"><!-- puppy Princess Gracie -->
+        <path d="M14 34 C4 36 4 58 14 62 C20 56 20 42 22 34Z" fill="#c98a5a" stroke="#fff" stroke-width="3"/><path d="M66 34 C76 36 76 58 66 62 C60 56 60 42 58 34Z" fill="#c98a5a" stroke="#fff" stroke-width="3"/>
+        <ellipse cx="40" cy="44" rx="27" ry="25" fill="#ffe3c4" stroke="#fff" stroke-width="3"/><ellipse cx="40" cy="52" rx="13" ry="10" fill="#fff"/>
+        <circle cx="30" cy="40" r="3.5" fill="#2b1650"/><circle cx="50" cy="40" r="3.5" fill="#2b1650"/><ellipse cx="40" cy="47" rx="4.5" ry="3.2" fill="#2b1650"/>
+        <path d="M34 53 Q40 59 46 53" stroke="#2b1650" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M37 56 Q40 66 43 56Z" fill="#ff6fa8"/>
+        <path d="M24 18 L30 8 L36 15 L40 5 L44 15 L50 8 L56 18Z" fill="#ffd23f" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/></svg>
+      <svg class="doodle" style="right:14px;top:150px;width:58px;transform:rotate(9deg)" viewBox="0 0 80 80"><!-- elf hat -->
+        <path d="M10 62 C16 36 30 14 62 8 C54 20 54 40 66 62Z" fill="#ef3340" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M30 28 L40 40 M22 46 L36 54" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+        <circle cx="64" cy="9" r="7" fill="#fff"/><rect x="6" y="58" width="64" height="12" rx="6" fill="#fff"/><circle cx="20" cy="64" r="2.500" fill="#ffd23f"/><circle cx="38" cy="64" r="2.500" fill="#4fe0a0"/><circle cx="56" cy="64" r="2.500" fill="#ffd23f"/></svg>
+      <svg class="doodle" style="left:26px;top:58px;width:30px;color:#ffd23f;transform:rotate(12deg)"><use href="#star"/></svg>
+      <svg class="doodle" style="right:30px;top:52px;width:22px;color:#fff"><use href="#star"/></svg>
+      <svg class="doodle" style="right:60px;top:112px;width:16px;color:#ffd23f"><use href="#star"/></svg>
+      <svg class="doodle" style="left:78px;top:126px;width:14px;color:#fff"><use href="#star"/></svg>
+      <svg class="doodle" style="left:34px;top:232px;width:20px;color:#ffd23f;transform:rotate(-8deg)"><use href="#heart"/></svg><svg class="doodle" style="right:36px;top:236px;width:18px;color:#fff;transform:rotate(10deg)"><use href="#heart"/></svg>
+      <div class="kicker">✦ a song for ✦</div>
+      <h1 class="title"><span class="a">Aurora</span><span class="b">wants to <em>play!</em></span></h1>
+      <div class="sub">Roblox · drawing · puppy · elf tricks</div>
+      <div class="listen">
+        <a href="https://suno.com/song/29422b90-8eb7-462b-b4f1-c7a78946a41f" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg>Listen: Version 1</a>
+        <a class="v2" href="https://suno.com/song/067db955-85df-4117-bffe-a43ceebc784a" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg>Listen: Version 2</a>
+      </div>
+      <svg class="wave" viewBox="0 0 390 30" preserveAspectRatio="none"><path d="M0 14 Q49 0 98 14 T195 14 T292 14 T390 14 V30 H0Z" fill="#fff8ef"/></svg>
+    </header>
+
+    <main class="paper" id="song"></main>
+      </div>
+  <div class="homebar"></div>
+</div></div>
+
+<script>
+/* ============================================================
+   SONG DATA — easy to extend: add a {type, label, lines} block anywhere.
+   types: intro | verse | pre | chorus | bridge | outro
+   **word** = highlighted keyword.  *word* = handwritten Italian flourish.
+   Chorus lines: {t:"Aurora wants to play", s:"hey!"|"oh!"} or {big:"..."}.
+   ============================================================ */
+const CHORUS = [
+  {t:"Aurora wants to play,", s:"hey!"},
+  {t:"Aurora wants to play,", s:"oh!"},
+  {big:"Dancing, drawing, laughing, let the fun times flow!"},
+  {rule:true},
+  {t:"Aurora wants to play,", s:"hey!"},
+  {t:"Aurora wants to play,", s:"oh!"},
+  {big:"<span class='clap'>Clap</span> your hands and sing along, <span class='clap'>here we go,</span> <span class='clap'>here we go!</span>"}
+];
+const SONG = [
+  {type:"intro", label:"Intro", icon:"i-go", lines:["*Aurora, andiamo!*","Let's go, let's play, hey!"]},
+  {type:"verse", label:"Verse 1", icon:"i-pencil", lines:[
+    "Aurora's got her **iPad**, she's drawing something bright,",
+    "coloring a rainbow in the pink and purple light.",
+    "Then it's **Roblox**, **Dress to Impress**, a fancy runway show,",
+    "twirl around, strike a pose, ready, set, let's go!"]},
+  {type:"pre", label:"Pre-Chorus", icon:"i-note", lines:[
+    "Mommy says, \"Time to settle down!\"",
+    "Aurora shakes her head and spins around the town.",
+    "Little **hard head**, big **warm heart**,",
+    "she's got a million games and she's ready to start!"]},
+  {type:"chorus", chorus:CHORUS},
+  {type:"verse", label:"Verse 2", icon:"i-paw", lines:[
+    "**Princess Gracie** wags her tail, the puppy's on the run,",
+    "chasing after Aurora, oh, the day has just begun!",
+    "**Charlotte**'s at the door now, giggling, \"Come outside!\"",
+    "Then the **elf** and **Elfie**, the baby elf, are up to tricks inside!"]},
+  {type:"pre", label:"Pre-Chorus", icon:"i-friends", lines:[
+    "Cousins and friends, a happy crowd,",
+    "Aurora's laughing, singing out loud.",
+    "She looks just like her **mommy**, a **twin**, it's plain to see,",
+    "Same bright eyes and same big smile, as sweet as she can be!"]},
+  {type:"bridge", label:"Bridge", icon:"i-heart", lines:[
+    "Stubborn? *Si,* a little bit, she's got a **hard little head!**",
+    "But oh, she loves her **mommy** and her **daddy**, that's what she said!",
+    "Hug for Mommy, hug for Daddy, then she's off again,",
+    "Aurora, Aurora, play with all your friends!"]},
+  {type:"chorus", chorus:CHORUS},
+  {type:"outro", label:"Outro", icon:"i-bed", lines:[
+    "*Shh,* Elfie's watching,","Gracie wags her tail,","one more game, Aurora,","then a kiss goodnight, hooray!"]}
+];
+
+const fmt = s => s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");
+const tag = (label,icon) => '<div class="tag"><svg><use href="#'+icon+'"/></svg>'+label+'</div>';
+function chorusHTML(c){
+  let flip=false;
+  const body = c.map(x=>{
+    if(x.rule) return "<hr>";
+    if(x.big) return '<div class="call long"><div class="says">'+x.big+'</div></div>';
+    const isHey = x.s.startsWith("hey"); 
+    return '<div class="call '+(isHey?'':'r')+'"><div class="says">'+x.t.replace("Aurora","<b>Aurora</b>")+'</div><div class="bubble '+(isHey?'hey':'oh')+'">'+x.s+'</div></div>';
+  }).join("");
+  return '<section class="sec chorus-wrap"><div class="chorus"><div class="ctag">Chorus</div><div class="sing">sing it loud!</div>'+body+
+   '<div class="eq">'+[8,16,10,20,12,18,9,15,7].map(h=>'<span style="height:'+h+'px"></span>').join("")+'</div></div></section>';
+}
+document.getElementById("song").innerHTML = SONG.map(s=>{
+  if(s.type==="chorus") return chorusHTML(s.chorus);
+  const lines = '<div class="lines">'+s.lines.map(l=>'<p class="ln">'+fmt(l)+'</p>').join("")+'</div>';
+  const inner = s.type==="bridge" ? '<div class="bridge-card">'+lines+'</div>' : lines;
+  return '<section class="sec '+s.type+'">'+tag(s.label,s.icon)+inner+'</section>';
+}).join("") + '<div class="foot"><div class="big">Aurora <span>wants to play!</span></div><p>…and Mommy & Daddy love her so much</p><div class="hearts">💖 💜 💖</div></div><div class="credit">made with love for Aurora</div>';
+if(location.search.includes("full")) document.body.classList.add("full");
+window.addEventListener("load",()=>setTimeout(()=>{document.body.dataset.ph=document.querySelector(".phone").offsetHeight;},300));
+</script>
+</body></html>
